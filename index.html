@@ -5,9 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이려진</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="https://kit.fontawesome.com/40811c03dd.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    
+    <main class="card">
+        <header>
+            <img class="avatar" src="me.png" alt="이려진 프로필 사진" />
+            <h1 class="name">이려진</h1>
+            <p class="role">동국대 | 바이브 코딩 부트캠프</p>
+        </header>
+
+        <section class="bio">
+            <p>안녕하세요. 이려진입니다. 반갑습니다.</p>
+        </section>
+
+        <nav class="links">
+            <a href="https://github.com/shookcream" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://www.instagram.com/ryeo._.chive_" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </nav>
+
+        <button class="btn" id="contactBtn">연락처 보기</button>
+        <footer>2026 Ryeojin Lee</footer>
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="modal__box">
+            <h2>연락처</h2>
+            <p>010-5718-6078</p>
+            <button id="closeBtn">닫기</button>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
