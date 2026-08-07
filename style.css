@@ -1,3 +1,188 @@
-body{
-    background: #c25ff7;
+/* 커스텀 폰트: bio·role용 DearFromsol 등록 */
+@font-face {
+    font-family: 'DearFromsol';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@griun-fromsol-rg/griun-fromsol-rg/Griun_Fromsol-Rg.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* 커스텀 폰트: 이름(h1)용 GeuriunX 등록 */
+@font-face {
+    font-family: 'GeuriunXGukhanbakSingoyangI';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@x-6/x/GriunXHangeul_Gowoon-Rg.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* 모든 요소의 박스 계산·기본 여백 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 5px;
+    padding: 0;
+}
+
+/* 브랜드·텍스트·배경 색을 변수로 정의 */
+:root {
+    --brand: #b65ce7;
+    --text: #2d2a3a;
+    --muted: #8b8798;
+    --bg: #f3f0ff;
+    --card-bg: #ffffff;
+    --shadow: 0 12px 40px rgba(141, 70, 227, 0.3);
+}
+
+/* 페이지 배경과 기본 글자색 */
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh; /* 뷰포트 높이만큼 body 영역을 확보 */
+    display: flex; /* 카드를 Flex로 배치할 수 있게 함 */
+    justify-content: center; /* 카드를 가로 정중앙에 배치 */
+    align-items: center; /* 카드를 세로 정중앙에 배치 */
+}
+
+/* 글자 선택 시 브랜드색 하이라이트 */
+::selection {
+    background: var(--brand);
+    color: #ffffff;
+}
+
+/* 명함 카드: 흰 배경, 여백, 둥근 모서리, 은은한 그림자 */
+.card {
+    background: var(--card-bg);
+    padding: 40px 32px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+
+    width: 100%; /* 명함 카드 너비 100% */
+    max-width: 420px; /* 최대 너비 420px (넓은 화면에서도 420px 이하로 유지) */
+    animation: card-in 0.6s ease both; /* 페이지 진입 시 부드럽게 등장 */
+}
+
+/* 카드가 아래에서 살짝 떠오르며 나타나는 애니메이션 */
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 이름(h1): 크기·굵기·폰트 */
+h1,
+.name {
+    font-family: 'GeuriunXGukhanbakSingoyangI', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* 역할 문구: 작은 글씨, 흐린 색 */
+.role {
+    font-family: 'DearFromsol', sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* 소개 문구: 본문 크기와 행간 */
+.bio {
+    font-family: 'DearFromsol', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* 프로필 이미지: 원형으로 자르기 */
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* 원형 */
+    object-fit: cover; /* 이미지가 원을 꽉 채우도록 */
+    display: block;
+}
+
+/* 링크를 가로 한 줄로 배치 */
+.links {
+    display: flex; /* 링크들을 Flex 아이템으로 만듦 */
+    flex-direction: row; /* 가로 방향으로 한 줄 배치 */
+    justify-content: center; /* 링크 묶음을 가운데 정렬 */
+    gap: 20px; /* 링크 사이 간격을 gap으로 지정 */
+}
+
+/* 링크 색·밑줄 제거, 아이콘과 글자 한 줄 정렬 */
+.links a {
+    display: inline-flex; /* 아이콘+글자를 한 줄로 */
+    align-items: center; /* 세로 중앙 정렬 */
+    gap: 4px; /* 아이콘과 글자 사이 간격 */
+    color: var(--brand);
+    text-decoration: none; /* 밑줄 제거 */
+    transition: color 0.2s ease;
+}
+
+/* 링크 안 아이콘만 따로 스타일 */
+.links i {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1em; /* 글자와 비슷한 크기 */
+    line-height: 1; /* 아이콘 자체 높이로 맞춤 */
+}
+
+.links a:hover {
+    color: #8e3fc0; /* hover 시 조금 더 진한 브랜드색 */
+}
+
+/* 연락처 버튼: 브랜드색 배경, 가운데 정렬 */
+.btn {
+    display: block; /* 한 줄 차지하게 해서 가운데 정렬 가능하게 */
+    width: fit-content; /* 글자 크기만큼만 너비 */
+    margin-inline: auto; /* 좌우 자동 여백으로 가로 중앙 */
+    background: var(--brand);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-family: inherit; /* 버튼 글꼴을 부모에서 상속 */
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    background: #8e3fc0; /* hover 시 배경색 변화 */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 10px rgba(141, 70, 227, 0.3);
+}
+
+/* 푸터: 흐린 작은 글씨 */
+footer {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.is-open {
+    display: flex;
+}
+
+.modal__box {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 20px;
+    animation: pop .2s ease;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.1);
+        opacity: 0;
+    }
 }
