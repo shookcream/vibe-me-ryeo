@@ -5,7 +5,7 @@ const modal = document.querySelector('#modal');
 const closeBtn = document.querySelector('#closeBtn');
 
 btn.addEventListener('click', () => {
-    title.textContent = '반가워용~👋';
+    title.textContent = '반가워요~👋';
     modal.classList.add('is-open'); // 모달 열기
 });
 
