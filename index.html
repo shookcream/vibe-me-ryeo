@@ -1,38 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>려진 명함</title>
+
+    <!-- 검색엔진 기본 SEO -->
+    <title>이려진 · 바이브 미 | 디지털 명함</title>
+    <meta name="description" content="동국대 · 바이브 코딩 부트캠프 이려진의 디지털 명함입니다. GitHub와 Instagram을 확인해 보세요." />
+    <meta name="keywords" content="이려진, 려진, 바이브 코딩, 동국대, 디지털 명함, vibe coding" />
+    <meta name="author" content="이려진" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://ryeojin-businesscard.netlify.app/" />
+
     <link rel="stylesheet" href="style.css" />
     <script src="https://kit.fontawesome.com/40811c03dd.js" crossorigin="anonymous"></script>
+
+    <!-- 파비콘 / 앱 아이콘 -->
+    <link rel="apple-touch-icon" sizes="57x57" href="images/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="images/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="images/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="images/favicon/favicon.ico">
+    <link rel="manifest" href="images/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#b65ce7">
+    <meta name="msapplication-TileImage" content="images/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#b65ce7">
+
+    <!-- SNS 공유 카드용 (카톡·슬랙·페북·인스타) -->
+    <meta property="og:title" content="이려진 · 바이브 미 | 디지털 명함" />
+    <meta property="og:description" content="동국대 · 바이브 코딩 부트캠프 이려진의 디지털 명함입니다." />
+    <meta property="og:image" content="https://ryeojin-businesscard.netlify.app/images/OG.png" />
+    <meta property="og:image:alt" content="이려진 디지털 명함 미리보기" />
+    <meta property="og:url" content="https://ryeojin-businesscard.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="이려진 · 바이브 미" />
+
+    <!-- 트위터/X용 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="이려진 · 바이브 미 | 디지털 명함" />
+    <meta name="twitter:description" content="동국대 · 바이브 코딩 부트캠프 이려진의 디지털 명함입니다." />
+    <meta name="twitter:image" content="https://ryeojin-businesscard.netlify.app/images/OG.png" />
+
+    <!-- 구조화 데이터 (Google이 이해하기 쉬운 정보) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "이려진",
+      "alternateName": "Ryeojin Lee",
+      "url": "https://ryeojin-businesscard.netlify.app/",
+      "image": "https://ryeojin-businesscard.netlify.app/images/me.png",
+      "description": "동국대 · 바이브 코딩 부트캠프 이려진의 디지털 명함",
+      "jobTitle": "바이브 코딩 부트캠프 수강생",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "동국대학교"
+      },
+      "sameAs": [
+        "https://github.com/shookcream",
+        "https://www.instagram.com/ryeo._.chive_"
+      ]
+    }
+    </script>
 </head>
 <body>
-    <main class="card">
+    <main class="card" itemscope itemtype="https://schema.org/Person">
         <header>
-            <img class="avatar" src="images/me.png" alt="이려진 프로필 사진" />
-            <h1 class="name">이려진</h1>
-            <p class="role">동국대 | 바이브 코딩 부트캠프</p>
+            <img class="avatar" src="images/me.png" alt="이려진 프로필 사진" width="120" height="120" itemprop="image" />
+            <h1 class="name" itemprop="name">이려진</h1>
+            <p class="role">
+                <span itemprop="alumniOf">동국대</span> | <span itemprop="jobTitle">바이브 코딩 부트캠프</span>
+            </p>
         </header>
 
-        <section class="bio">
-            <p>안녕하세요~ 려진입니다!</p>
+        <section class="bio" aria-label="소개">
+            <p itemprop="description">안녕하세요~ 려진입니다!</p>
         </section>
 
-        <nav class="links">
-            <a href="https://github.com/shookcream" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://www.instagram.com/ryeo._.chive_" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <nav class="links" aria-label="소셜 링크">
+            <a href="https://github.com/shookcream" target="_blank" rel="noopener noreferrer" itemprop="sameAs"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.instagram.com/ryeo._.chive_" target="_blank" rel="noopener noreferrer" itemprop="sameAs"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
         </nav>
 
-        <button class="btn" id="contactBtn">연락처 보기</button>
-        <footer>© 2026 Ryeojin Lee</footer>
+        <button class="btn" id="contactBtn" type="button" aria-haspopup="dialog">연락처 보기</button>
+        <footer>© 2026 <span itemprop="name">Ryeojin Lee</span></footer>
     </main>
 
-    <div class="modal" id="modal">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal__box">
-            <h2>연락처</h2>
+            <h2 id="modalTitle">연락처</h2>
             <p>010-5718-6078</p>
-            <button id="closeBtn">닫기</button>
+            <button id="closeBtn" type="button">닫기</button>
         </div>
     </div>
 
