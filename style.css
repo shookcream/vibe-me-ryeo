@@ -17,7 +17,7 @@
 /* 모든 요소의 박스 계산·기본 여백 초기화 */
 * {
     box-sizing: border-box;
-    margin: 5px;
+    margin: 4px;
     padding: 0;
 }
 
@@ -57,6 +57,20 @@ body {
     width: 100%; /* 명함 카드 너비 100% */
     max-width: 420px; /* 최대 너비 420px (넓은 화면에서도 420px 이하로 유지) */
     animation: card-in 0.6s ease both; /* 페이지 진입 시 부드럽게 등장 */
+
+    display: flex; /* 카드 안 요소를 flex로 배치 */
+    flex-direction: column; /* 세로로 쌓기 */
+    align-items: center; /* 가로 가운데 정렬 */
+    text-align: center; /* 글자 가운데 정렬 */
+    gap: 4px; /* 블록 사이 간격 */
+}
+
+/* 헤더(프로필·이름·역할) 가운데 정렬 */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 }
 
 /* 카드가 아래에서 살짝 떠오르며 나타나는 애니메이션 */
@@ -75,22 +89,22 @@ body {
 h1,
 .name {
     font-family: 'GeuriunXGukhanbakSingoyangI', sans-serif;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
 }
 
 /* 역할 문구: 작은 글씨, 흐린 색 */
 .role {
     font-family: 'DearFromsol', sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--muted);
 }
 
 /* 소개 문구: 본문 크기와 행간 */
 .bio {
     font-family: 'DearFromsol', sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 20px;
+    line-height: 1;
 }
 
 /* 프로필 이미지: 원형으로 자르기 */
@@ -175,9 +189,14 @@ footer {
 
 .modal__box {
     background: #ffffff;
-    padding: 32px;
+    padding: 16px;
     border-radius: 20px;
     animation: pop .2s ease;
+    text-align: center; /* 모달 안 글자·버튼 가운데 정렬 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 }
 
 @keyframes pop {
